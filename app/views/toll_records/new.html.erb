@@ -1,0 +1,25 @@
+<h1>TollRecords#new</h1>
+<p>Find me in app/views/toll_records/new.html.erb</p>
+
+<div class="container mt-5">
+  <h2 class="mb-4">Record Toll Entry</h2>
+
+  <%= form_with model: @toll_record, local: true do |f| %>
+    <div class="mb-3">
+      <%= f.label :vehicle_id, "Select Vehicle", class: "form-label" %>
+      <%= f.collection_select :vehicle_id, Vehicle.all, :id, :plate_no, { prompt: "Choose Vehicle" }, class: "form-select", required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :toll_plaza_id, "Select Toll plaza", class: "form-label" %>
+      <%= f.collection_select :toll_plaza_id, TollPlaza.all, :id, :name, { prompt: "Choose Plaza" }, class: "form-select", required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :payment_status, class: "form-label" %>
+      <%= f.select :payment_status, [["Pending", "pending"], ["Paid", "paid"]], { prompt: "Select Status" }, class: "form-select", required: true %>
+    </div>
+
+    <%= f.submit "Record Toll", class: "btn btn-primary" %>
+  <% end %>
+</div>

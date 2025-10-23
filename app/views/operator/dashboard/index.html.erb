@@ -1,0 +1,134 @@
+<h1>Operator::Dashboard#index</h1>
+<p>Find me in app/views/operator/dashboard/index.html.erb</p>
+<div class="container my-5">
+  <h2 class="text-center mb-4">Operator Dashboard</h2>
+
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm text-center">
+        <div class="card-body">
+          <h5 class="card-title">Total Toll Records</h5>
+          <p class="display-6 text-primary"><%= @toll_records.count %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm text-center">
+        <div class="card-body">
+          <h5 class="card-title">Total Vehicles</h5>
+          <p class="display-6 text-success"><%= @vehicles.count %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm text-center">
+        <div class="card-body">
+          <h5 class="card-title">Actions</h5>
+          <%= link_to "Add Vehicle", new_vehicle_path, data: { bs_toggle: "modal" }, class: "btn btn-primary" %>
+          <%= link_to "Record Toll", new_toll_record_path, data: { bs_toggle: "modal" }, class: "btn btn-success" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="my-4">
+
+  <!-- Recent Toll Records Table -->
+  <h4 class="mb-3">Recent Toll Records</h4>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Vehicle Number</th>
+        <th>Vehicle Type</th>
+        <th>Toll Plaza</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @toll_records.each do |record| %>
+        <tr>
+          <td><%= record.vehicle.plate_no %></td>
+          <td><%= record.vehicle.vehicle_type.name if record.vehicle.vehicle_type %></td>
+          <td><%= record.toll_plaza.name %></td>
+          <td>Rs <%= record.amount %></td>
+          <td>
+             <% if record.paid? %>
+                <span class="badge bg-success">Paid</span>
+             <% else %>
+                <span class="badge bg-warning text-dark">Pending</span>
+             <% end %>
+
+          </td>
+          <td><%= record.created_at.strftime("%d %b %Y %H:%M") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Vehicle Modal -->
+<div class="modal fade" id="addVehicleModal" tabindex="-1" aria-labelledby="addVehicleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addVehicleModalLabel">Add New Vehicle</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <%= form_with(model: @vehicle, url: vehicles_path, local: true) do |form| %>
+          <div class="mb-3">
+            <%= form.label :vehicle_number %>
+            <%= form.text_field :vehicle_number, class: "form-control" %>
+          </div>
+
+          <div class="mb-3">
+            <%= form.label :vehicle_type_id, "Vehicle Type" %>
+            <%= form.collection_select :vehicle_type_id, VehicleType.all, :id, :name, { prompt: "Select Type" }, { class: "form-select" } %>
+          </div>
+
+          <div class="d-grid">
+            <%= form.submit "Add Vehicle", class: "btn btn-primary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toll Modal -->
+<div class="modal fade" id="addTollModal" tabindex="-1" aria-labelledby="addTollModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addTollModalLabel">Record New Toll</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <%= form_with(model: @toll_record, url: toll_records_path, local: true) do |form| %>
+          <div class="mb-3">
+            <%= form.label :vehicle_id, "Vehicle" %>
+            <%= form.collection_select :vehicle_id, Vehicle.all, :id, :plate_no, { prompt: "Select Vehicle" }, { class: "form-select" } %>
+          </div>
+
+          <div class="mb-3">
+            <%= form.label :toll_plaza_id, "Toll Booth" %>
+            <%= form.collection_select :toll_plaza_id, TollPlaza.all, :id, :name, { prompt: "Select Booth" }, { class: "form-select" } %>
+          </div>
+
+          <div class="mb-3">
+            <%= form.label :amount, "Toll Amount" %>
+            <%= form.number_field :amount, class: "form-control" %>
+          </div>
+
+          <%= form.hidden_field :operator_id, value: current_user.id %>
+
+          <div class="d-grid">
+            <%= form.submit "Save Record", class: "btn btn-success" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

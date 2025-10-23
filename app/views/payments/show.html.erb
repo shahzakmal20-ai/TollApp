@@ -1,0 +1,14 @@
+<h1>Payments#show</h1>
+<p>Find me in app/views/payments/show.html.erb</p>
+
+<div class="container mt-5">
+  <h2>Payment Details</h2>
+  <table class="table table-bordered">
+    <tr><th>ID</th><td><%= @payment.id %></td></tr>
+    <tr><th>Amount</th><td><%= @payment.amount %> PKR</td></tr>
+    <tr><th>Status</th><td><%= @payment.status %></td></tr>
+    <tr><th>Method</th><td><%= @payment.method %></td></tr>
+    <tr><th>Created At</th><td><%= @payment.created_at.strftime("%d-%m-%Y %I:%M %p") %></td></tr>
+  </table>
+  <%= link_to "Back", payments_path, class: "btn btn-secondary" %>
+</div>

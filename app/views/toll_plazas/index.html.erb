@@ -1,0 +1,39 @@
+<h1>TollPlazas#index</h1>
+<p>Find me in app/views/toll_plazas/index.html.erb</p>
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">Toll Plazas</h2>
+
+  <table class="table table-bordered table-striped text-center">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @toll_plazas.each do |plaza| %>
+        <tr>
+          <td><%= plaza.id %></td>
+          <td><%= plaza.name %></td>
+          <td><%= plaza.location %></td>
+          <td>
+            <%= link_to "Edit", edit_toll_plaza_path(plaza), class: "btn btn-sm btn-warning" %>
+            <%= link_to "Delete", toll_plaza_path(plaza),
+                data: { confirm: "Are you sure you want to delete this plaza?" },
+                method: :delete,
+                class: "btn btn-sm btn-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div class="text-start mb-3">
+    <%= link_to "Add New Toll Plaza", new_toll_plaza_path, class: "btn btn-primary" %>
+  </div>
+  <% if @toll_plazas.empty? %>
+    <p class="text-center text-muted">No toll plazas found.</p>
+  <% end %>
+</div>

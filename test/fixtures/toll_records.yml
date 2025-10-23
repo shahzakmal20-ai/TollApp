@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  vehicle: one
+  toll_plaza: one
+  operator_id: 1
+  amount: 9.99
+  payment_status: MyString
+
+two:
+  vehicle: two
+  toll_plaza: two
+  operator_id: 1
+  amount: 9.99
+  payment_status: MyString

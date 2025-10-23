@@ -1,0 +1,13 @@
+  <%= form_with model: @vehicle_type, local: true, class: "needs-validation" do |f| %>
+    <div class="mb-3">
+      <%= f.label :name, class: "form-label" %>
+      <%= f.text_field :name, class: "form-control", required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :base_rate, "Base Rate (PKR)", class: "form-label" %>
+      <%= f.number_field :base_rate, class: "form-control", required: true %>
+    </div>
+
+    <%= f.submit class: "btn btn-primary" %>
+  <% end %>

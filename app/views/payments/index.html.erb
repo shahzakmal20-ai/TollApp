@@ -1,0 +1,39 @@
+
+ <h2 class="my-5 text-center">All Payments Summary</h2>
+<div class="container-fluid">
+<table class="table table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Amount (PKR)</th>
+      <th>Status</th>
+      <th>Method</th>
+      <th>Toll Record ID</th>
+      <th>Created At</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @payments.each do |payment| %>
+      <tr>
+        <td><%= payment.id %></td>
+        <td><%= payment.amount %></td>
+        <td><%= payment.status %></td>
+        <td><%= payment.method %></td>
+        <td><%= payment.toll_record_id %></td>
+        <td><%= payment.created_at.strftime("%d-%m-%Y %I:%M %p") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+
+  <tfoot class="table-secondary">
+    <tr>
+      <th>Total</th>
+      <th><%= @total_amount %> PKR</th>
+      <th colspan="2"></th>
+      <th>Total Toll Records: <%= @toll_record_count %></th>
+      <th></th>
+    </tr>
+  </tfoot>
+</table>
+</div>

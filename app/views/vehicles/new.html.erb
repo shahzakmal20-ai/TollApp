@@ -1,0 +1,26 @@
+<h1>Vehicles#new</h1>
+<p>Find me in app/views/vehicles/new.html.erb</p>
+
+
+<div class="container mt-5">
+  <h2 class="mb-4">Register Vehicle</h2>
+
+  <%= form_with model: @vehicle, local: true do |f| %>
+    <div class="mb-3">
+      <%= f.label :plate_no, class: "form-label" %>
+      <%= f.text_field :plate_no, class: "form-control", placeholder: "ABC-123", required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :owner_name, class: "form-label" %>
+      <%= f.text_field :owner_name, class: "form-control", required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :vehicle_type_id, "Vehicle Type", class: "form-label" %>
+      <%= f.collection_select :vehicle_type_id, VehicleType.all, :id, :name, { prompt: "Select Vehicle Type" }, class: "form-select", required: true %>
+    </div>
+
+    <%= f.submit "Register Vehicle", class: "btn btn-success" %>
+  <% end %>
+</div>

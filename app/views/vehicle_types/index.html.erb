@@ -1,0 +1,41 @@
+
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">Vehicle Types</h2>
+
+ 
+
+  <table class="table table-bordered table-striped text-center">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Base Rate</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @vehicle_types.each do |type| %>
+        <tr>
+          <td><%= type.id %></td>
+          <td><%= type.name %></td>
+          <td><%= number_to_currency(type.base_rate, unit: "Rs ") %></td>
+          <td class="d-flex justify-content-center align-items-cente">
+            <%= link_to "Edit", edit_vehicle_type_path(type), class: "btn btn-sm btn-warning mx-2" %>
+            <%= button_to "Delete", vehicle_type_path(type),
+                data: { confirm: "Are you sure you want to delete this?" },
+                method: :delete,
+                class: "btn btn-sm btn-danger mx-2" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+   <div class="mb-3 text-start">
+       <%= link_to "Add New Vehicle Type", new_vehicle_type_path, class: "btn btn-primary" %>
+    </div>
+  <% if @vehicle_types.empty? %>
+    <p class="text-center text-muted">No vehicle types found.</p>
+  <% end %>
+</div>
+

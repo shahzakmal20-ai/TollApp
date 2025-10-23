@@ -1,0 +1,20 @@
+<h1>PricingRules#new</h1>
+<p>Find me in app/views/pricing_rules/new.html.erb</p>
+
+<div class="container mt-5">
+  <h2 class="mb-4">Add Pricing Rule</h2>
+
+  <%= form_with model: @pricing_rule, local: true do |f| %>
+    <div class="mb-3">
+      <%= f.label :vehicle_type_id, "Vehicle Type", class: "form-label" %>
+      <%= f.collection_select :vehicle_type_id, VehicleType.all, :id, :name, { prompt: "Select Vehicle Type" }, class: "form-select", required: true %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :fixed_rate, "Toll Rate (PKR)", class: "form-label" %>
+      <%= f.number_field :fixed_rate, class: "form-control", required: true %>
+    </div>
+
+    <%= f.submit "Add Rule", class: "btn btn-success" %>
+  <% end %>
+</div>
