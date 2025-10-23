@@ -7,8 +7,9 @@ class TollRecord < ApplicationRecord
   validates :vehicle_id, :toll_plaza_id, presence: true
   validates :payment_status, inclusion: { in: %w[pending paid] }
  def paid?
-    payment && payment.status.to_s.downcase.in?(%w[paid success failed])
+   payment_status.to_s.downcase == "paid"
  end
+
 
 
 

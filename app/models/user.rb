@@ -8,10 +8,13 @@ class User < ApplicationRecord
  
  
   has_many :toll_records, foreign_key: :operator_id
+  
 
   # Define user roles
   enum :role, { operator: "operator", admin: "admin" }, default: "operator"
 
   validates :role, presence: true
+
+  
 
 end
