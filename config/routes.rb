@@ -24,7 +24,10 @@ Rails.application.routes.draw do
 
   resources :vehicles
 
-  devise_for :users
+   devise_for :users, controllers: {
+    sessions: "users/sessions",
+    registrations: "users/registrations"
+  }
 
   
 

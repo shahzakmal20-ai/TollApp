@@ -9,7 +9,7 @@ class User < ApplicationRecord
  
   has_many :toll_records, foreign_key: :operator_id
   
-
+  has_one_attached :profile_photo
   # Define user roles
   enum :role, { operator: "operator", admin: "admin" }, default: "operator"
 
